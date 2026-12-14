@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>홍콩 · 마카오 3박 4일 여행 가이드 (편집 가능)</title>
+  <style>
+    :root {
+      --primary: #d92b3a;
+      --secondary: #1e3a8a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #111827;
+      --subtext: #374151;
+      --muted: #6b7280;
+      --border: #e2e8f0;
+      --accent-bg: #fef2f2;
+      /* 가는길 상세보기 색상 */
+      --route-bg: #f8fafc;
+      --route-border: #cbd5e1;
+      --route-accent: #0f766e;
+      --route-badge-bg: #ccfbf1;
+      --route-badge-text: #115e59;
+      /* 메모 색상 (통일) */
+      --memo-bg: #eff6ff;
+      --memo-border: #bfdbfe;
+      --memo-accent: #2563eb;
+      --memo-text: #1e3a5f;
+      --memo-badge-bg: #dbeafe;
+      --memo-badge-text: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #b91c1c, #1e3a8a);
+      color: #fff;
+      padding: 22px 18px 18px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    /* 상단 고정 네비게이션 */
+    nav.quick-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 9px 12px;
+      gap: 6px;
+      scrollbar-width: none;
+    }
+
+    nav.quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav.quick-nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--text);
+      background: #f1f5f9;
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav.quick-nav a:active,
+    nav.quick-nav a:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 12px 64px;
+    }
+
+    /* 상단 툴바 */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .toolbar-group {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+
+    body.editing .btn-edit {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-export {
+      background: #eff6ff;
+      color: var(--secondary);
+      border-color: #bfdbfe;
+    }
+
+    /* 토글 카드 (일차별) */
+    details.day-card {
+      background: var(--card);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    summary.day-header {
+      list-style: none;
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15.5px;
+      background: #fff;
+      user-select: none;
+      gap: 8px;
+    }
+
+    summary.day-header::-webkit-details-marker {
+      display: none;
+    }
+
+    .day-badge {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--primary);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      font-weight: 700;
+    }
+
+    .day-badge.macau {
+      background: #eff6ff;
+      color: var(--secondary);
+    }
+
+    .arrow {
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    details.day-card[open] > summary.day-header .arrow {
+      transform: rotate(180deg);
+    }
+
+    .day-content {
+      padding: 0 14px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hotel-bar {
+      background: #f8fafc;
+      border-left: 3px solid var(--secondary);
+      padding: 9px 12px;
+      margin: 12px 0;
+      font-size: 13.5px;
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 일정 아이템 */
+    .item {
+      padding: 14px 0;
+      border-bottom: 1px solid #e2e8f0;
+      position: relative;
+    }
+
+    .item:last-of-type {
+      border-bottom: none;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .time {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 13.5px;
+      letter-spacing: -0.01em;
+    }
+
+    .cost {
+      font-size: 12px;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    a.map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+      text-decoration: none;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #dbeafe;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* 텍스트 줄바꿈 & 강조 포맷 */
+    .text-line {
+      margin-bottom: 6px;
+    }
+
+    .text-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .text-line strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .text-spacer {
+      height: 6px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-right: 2px;
+    }
+
+    /* 공통 블록 그룹 */
+    .blocks-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    /* 1) 가는길 상세보기 카드 스타일 */
+    details.route-toggle {
+      background: var(--route-bg);
+      border: 1px solid var(--route-border);
+      border-left: 3.5px solid var(--route-accent);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    details.route-toggle > summary.block-summary {
+      list-style: none;
+      padding: 9px 11px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+    }
+
+    details.route-toggle > summary.block-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .route-kind-tag {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--route-badge-bg);
+      color: var(--route-badge-text);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .route-toggle-state {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--route-accent);
+      background: #ffffff;
+      border: 1px solid var(--route-border);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    details.route-toggle[open] .route-toggle-state::after {
+      content: "접기 ▲";
+    }
+
+    details.route-toggle:not([open]) .route-toggle-state::after {
+      content: "펼치기 ▼";
+    }
+
+    .route-body {
+      padding: 9px 11px 11px;
+      border-top: 1px dashed var(--route-border);
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--subtext);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      background: #ffffff;
+    }
+
+    .route-short {
+      background: var(--route-bg);
+      border: 1px solid var(--route-border);
+      border-left: 3.5px solid var(--route-accent);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--subtext);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .route-short-header {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--route-badge-bg);
+      color: var(--route-badge-text);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    /* 2) 메모 카드 스타일 (모든 메모 통일) */
+    details.tip-toggle {
+      background: var(--memo-bg);
+      border: 1px solid var(--memo-border);
+      border-left: 3.5px solid var(--memo-accent);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    details.tip-toggle > summary.block-summary {
+      list-style: none;
+      padding: 9px 11px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--memo-text);
+      user-select: none;
+    }
+
+    details.tip-toggle > summary.block-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .memo-kind-tag {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--memo-badge-bg);
+      color: var(--memo-badge-text);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .block-preview {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    details[open] > summary.block-summary .block-preview {
+      white-space: normal;
+    }
+
+    .memo-toggle-state {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--memo-accent);
+      background: #ffffff;
+      border: 1px solid var(--memo-border);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    details.tip-toggle[open] .memo-toggle-state::after {
+      content: "접기 ▲";
+    }
+
+    details.tip-toggle:not([open]) .memo-toggle-state::after {
+      content: "펼치기 ▼";
+    }
+
+    .tip-body {
+      padding: 9px 11px 11px;
+      border-top: 1px dashed var(--memo-border);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--memo-text);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .tip-short {
+      background: var(--memo-bg);
+      border: 1px solid var(--memo-border);
+      border-left: 3.5px solid var(--memo-accent);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--memo-text);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .memo-short-header {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--memo-badge-bg);
+      color: var(--memo-badge-text);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    /* 편집 모드용 블록 스타일 */
+    .edit-block-card {
+      margin-top: 8px;
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .edit-block-card.is-route {
+      background: var(--route-bg);
+      border: 1px solid var(--route-border);
+      border-left: 3.5px solid var(--route-accent);
+    }
+
+    .edit-block-card.is-memo {
+      background: var(--memo-bg);
+      border: 1px solid var(--memo-border);
+      border-left: 3.5px solid var(--memo-accent);
+    }
+
+    .edit-block-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 6px;
+    }
+
+    .edit-block-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .edit-block-text {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 30px;
+      color: var(--text);
+    }
+
+    .switch-btn {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tip-del-btn {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 편집 모드 전용 스타일 */
+    body.editing [contenteditable="true"] {
+      outline: 1.5px dashed #93c5fd;
+      background-color: #fffbeb;
+      border-radius: 4px;
+      padding: 3px 5px;
+    }
+
+    .edit-controls {
+      display: none;
+      margin-top: 10px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    body.editing .edit-controls {
+      display: flex;
+    }
+
+    .mini-btn {
+      font-size: 11.5px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #374151;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn.add-route {
+      color: #115e59;
+      border-color: #99f6e4;
+      background: #f0fdfa;
+    }
+
+    .mini-btn.add-memo {
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+
+    .mini-btn.del {
+      color: #dc2626;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .add-item-btn {
+      display: none;
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      border: 1.5px dashed #9ca3af;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #374151;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    body.editing .add-item-btn {
+      display: block;
+    }
+
+    /* 체크리스트 */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+    }
+
+    .checklist-item label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .checklist-item input:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .edit-banner {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12.5px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #fde68a;
+    }
+
+    body.editing .edit-banner {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body class="">
+
+  <header>
+    <h1 id="mainTitle" contenteditable="false">🇭🇰 🇲🇴 홍콩 · 마카오 3박 4일</h1>
+    <p id="subTitle" contenteditable="false">12/19(토) 06:45 출국 ➔ 12/22(화) 21:30 마카오 귀국</p>
+  </header>
+
+  <nav class="quick-nav">
+    <a href="#day1">1일차 홍콩</a>
+    <a href="#day2">2일차 피크·페리</a>
+    <a href="#day3">3일차 마카오</a>
+    <a href="#day4">4일차 주하이</a>
+    <a href="#checklist">체크·경비</a>
+  </nav>
+
+  <main>
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-edit" id="editToggleBtn" onclick="toggleEditMode()">✏️ 편집 모드</button>
+        <button type="button" class="btn btn-export" onclick="downloadUpdatedHTML()">💾 수정본 HTML 저장</button>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="btn" id="detailToggleAllBtn" onclick="toggleAllDetails()">📂 경로·메모 펼치기</button>
+        <button type="button" class="btn" onclick="toggleAll(true)">일차 펼치기</button>
+        <button type="button" class="btn" onclick="toggleAll(false)">일차 접기</button>
+        <button type="button" class="btn" onclick="resetData()" title="초기 일정으로 복원">초기화</button>
+      </div>
+    </div>
+
+    <div class="edit-banner">
+      ✏️ <strong>편집 모드 활성화됨:</strong> <strong>[+ 가는길 추가]</strong>와 <strong>[+ 메모 추가]</strong>로 각각 여러 개를 만들 수 있고, <strong>[↔ 메모로 / ↔ 가는길로]</strong> 버튼으로 구분을 바꿀 수 있습니다.
+    </div>
+
+    <div id="itineraryContainer"></div>
+
+    <!-- 체크리스트 & 환전 팁 -->
+    <details id="checklist" class="day-card" open="">
+      <summary class="day-header">
+        <div>✅ 필수 예약 · 환전 · 체크리스트</div>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="day-content">
+        <div id="checklistContainer"></div>
+        <button type="button" class="add-item-btn" onclick="addCheckItem()">+ 체크리스트 항목 추가</button>
+        <div class="tip-short" style="margin-top:10px;" id="exchangeTip" contenteditable="false">💰 환전 팁 (2인 기준): 홍콩은 로컬 식당/제니베이커리용 현금 약 2,000 HKD + 옥토퍼스/트래블카드 / 마카오는 홍콩달러(HKD) 1:1 그대로 통용 / 주하이는 100% 알리페이·위챗페이 결제</div>
+      </div>
+    </details>
+
+    <footer>
+      아이폰 사파리 &amp; 모바일 웹 최적화 · 수정 내역 자동 저장됨
+    </footer>
+  </main>
+
+  <script id="initial-data" type="application/json">{
+  "mainTitle": "🇭🇰 🇲🇴 홍콩 · 마카오 3박 4일",
+  "subTitle": "12/19(토) 06:45 출국 ➔ 12/22(화) 21:30 마카오 귀국",
+  "exchangeTip": "💰 환전 팁 (2인 기준): 홍콩은 로컬 식당/제니베이커리용 현금 약 2,000 HKD + 옥토퍼스/트래블카드 / 마카오는 홍콩달러(HKD) 1:1 그대로 통용 / 주하이는 100% 알리페이·위챗페이 결제",
+  "days": [
+    {
+      "id": "day1",
+      "badge": "1일차",
+      "badgeClass": "",
+      "headerTitle": "12/19(토) 홍콩 입국 · 익청빌딩 · 야시장 · 야경",
+      "hotel": "캘리포니아 호텔 (침사추이)",
+      "hotelMap": "California Hotel Tsim Sha Tsui Hong Kong",
+      "items": [
+        {
+          "time": "09:50 ~ 11:00",
+          "cost": "AEL 예매완료",
+          "title": "홍콩 공항 도착 ➔ AEL 타고 카오역 이동",
+          "mapQuery": "Hong Kong Airport",
+          "desc": "입국 수속 후 공항철도(AEL) 탑승 ➔  카오룽 역 하차(약 20분).",
+          "routes": [
+            "입국 수속 후 공항철도(AEL) 탑승 ➔  카오룽 역 하차(약 20분).",
+            "💡Kowloon개찰구를 나온 뒤 ‘High Speed Rail / Hong Kong West Kowloon Station(고속철도 서구룡역)’ 안내 표지판을 따라갑니다. 엘레먼츠(Elements) 쇼핑몰과 연결된 실내 육교 통로를 따라 쭉 걸어가면 서구룡역 건물로 바로 이어집니다. (전 구간 평지 및 엘리베이터/에스컬레이터 완비로 캐리어 이동이 매우 수월합니다.)"
+          ],
+          "tip": "",
+          "tips": []
+        },
+        {
+          "time": "11:00 ~ 12:15",
+          "cost": "약 180 HKD",
+          "title": "점심: 팀호완 (홍콩역점)",
+          "mapQuery": "Tim Ho Wan Hong Kong Station",
+          "desc": "위치: IFC몰 P1층. 차슈바오(번), 하가우, 시우마이 추천 (딤섬 1회 집중 식사).",
+          "routes": [
+            "위치: IFC몰 P1층. 차슈바오(번), 하가우, 시우마이 추천 (딤섬 1회 집중 식사)."
+          ],
+          "tip": "",
+          "tips": []
+        },
+        {
+          "time": "12:15 ~ 13:00",
+          "cost": "MTR 24 HKD",
+          "title": "숙소 짐 보관 ➔ 제니베이커리 · Bakehouse",
+          "mapQuery": "California Hotel",
+          "desc": "서구룡역 지하 연결 통로를 따라 바로 옆 Austin역으로 이동합니다(도보 약 6~8분). 튄마선(갈색선, Wu Kai Sha 방면)을 타고 1정거장 뒤인 East Tsim Sha Tsui역에서 하차합니다(탑승 2분).\n지하 보도를 따라 Tsim Sha Tsui역 D2 또는 C2 출구 방면으로 걸어 나오면 바로 앞 골든 크라운 코트(Golden Crown Court) 건물에 숙소가 있습니다.",
+          "routes": [
+            "서구룡역 지하 연결 통로를 따라 바로 옆 Austin역으로 이동합니다(도보 약 6~8분). 튄마선(갈색선, Wu Kai Sha 방면)을 타고 1정거장 뒤인 East Tsim Sha Tsui역에서 하차합니다(탑승 2분).\n지하 보도를 따라 Tsim Sha Tsui역 D2 또는 C2 출구 방면으로 걸어 나오면 바로 앞 골든 크라운 코트(Golden Crown Court) 건물에 숙소가 있습니다."
+          ],
+          "tip": "교통: MTR 췐완선(빨간선) 침사추이역 이동. 호텔 짐 보관",
+          "tips": [
+            "교통: MTR 췐완선(빨간선) 침사추이역 이동. 호텔 짐 보관"
+          ]
+        },
+        {
+          "time": "13:00 ~ 13:30",
+          "cost": "비용 입력",
+          "title": "제니베이커리 · Bakehouse",
+          "mapQuery": "Hong Kong",
+          "desc": "",
+          "routes": [],
+          "tip": "제니베이커리는 현금(HKD) 결제만 가능합니다.",
+          "tips": [
+            "제니베이커리는 현금(HKD) 결제만 가능합니다.",
+            "쿠키·에그타르트 구매 (줄 길면 2일차 아침 패스)."
+          ]
+        },
+        {
+          "time": "13:30 ~ 16:00",
+          "cost": "약 150 HKD",
+          "title": "익청빌딩 & Baker by LUBUDS",
+          "mapQuery": "Yick Cheong Building Hong Kong",
+          "desc": "MTR 아일랜드선(파란선) 쿼리베이역 A출구 도보 5분. 인증샷 후 인근 베이커리 카페 휴식.\n호텔에서 나와 바로 앞 Tsim Sha Tsui역 (D2 또는 C2 출구)으로 내려갑니다.\n췐완선(Tsuen Wan Line, 빨간색) 센트럴(Central) 방면 열차를 타고 1정거장 이동해 애드미럴티 역에서 내립니다.\n내린 승강장 바로 맞은편에서 아일랜드선(Island Line, 파란색) 차이완(Chai Wan) 방면 열차로 갈아탑니다. (계단 이동 없는 평면 환승)\n6정거장 이동 후 Quarry Bay역에서 하차합니다. (또는 1정거장 더 가서 타이쿠(Tai Koo)역 B출구로 나가도 거리는 비슷합니다.)\nQuarry Bay역 A출구로 나와 오른쪽(킹스 로드, King's Rd 방향)으로 약 5분(350m) 직진하면 오른쪽에 익청빌딩 입구(아케이드 안쪽)가 보입니다.",
+          "routes": [
+            "MTR 아일랜드선(파란선) 쿼리베이역 A출구 도보 5분. 인증샷 후 인근 베이커리 카페 휴식.\n호텔에서 나와 바로 앞 Tsim Sha Tsui역 (D2 또는 C2 출구)으로 내려갑니다.\n췐완선(Tsuen Wan Line, 빨간색) 센트럴(Central) 방면 열차를 타고 1정거장 이동해 애드미럴티 역에서 내립니다.\n내린 승강장 바로 맞은편에서 아일랜드선(Island Line, 파란색) 차이완(Chai Wan) 방면 열차로 갈아탑니다. (계단 이동 없는 평면 환승)\n6정거장 이동 후 Quarry Bay역에서 하차합니다. (또는 1정거장 더 가서 타이쿠(Tai Koo)역 B출구로 나가도 거리는 비슷합니다.)\nQuarry Bay역 A출구로 나와 오른쪽(킹스 로드, King's Rd 방향)으로 약 5분(350m) 직진하면 오른쪽에 익청빌딩 입구(아케이드 안쪽)가 보입니다."
+          ],
+          "tip": "💡 입구 찾기: 익청빌딩은 큰길가 1층 상가 안쪽으로 들어가야 유명한 ‘ㄷ’자 안마당이 나옵니다. 길가에 있는 ‘Yick Cheong Building(益昌大廈)’ 간판 아래 통로로 들어가시면 됩니다.",
+          "tips": [
+            "💡 입구 찾기: 익청빌딩은 큰길가 1층 상가 안쪽으로 들어가야 유명한 ‘ㄷ’자 안마당이 나옵니다. 길가에 있는 ‘Yick Cheong Building(益昌大廈)’ 간판 아래 통로로 들어가시면 됩니다."
+          ]
+        },
+        {
+          "time": "16:00 ~ 18:00",
+          "cost": "MTR 28 HKD",
+          "title": "🛍️ 레이디스 마켓 (몽콕)",
+          "mapQuery": "Ladies Market Mong Kok",
+          "desc": "교통: MTR 췐완선 몽콕역 E2출구 도보 3분.\n\n익청빌딩에서 나와 큰길(King's Road)을 따라 도보로 약 5~6분 이동하면 쿼리베이(Quarry Bay)역 A출구 또는 타이쿠(Tai Koo)역 B출구로 들어갈 수 있습니다.\n목적지인 레이디스마켓은 몽콕(Mong Kok)역 E2출구에서 도보 3~4분 거리의 퉁초이 스트리트(Tung Choi Street)에 자리 잡고 있습니다.\n쿼리베이역(A출구) 또는 타이쿠역(B출구)에서 아일랜드선(Island Line, 파란색) 케네디타운(Kennedy Town) 방면 열차에 탑승합니다.\n\n애드미럴티(Admiralty)역에서 하차합니다(쿼리베이역 출발 시 6정거장, 타이쿠역 출발 시 7정거장 / 약 12~14분 소요).\n애드미럴티역에서 췐완선(Tsuen Wan Line, 빨간색) 췐완(Tsuen Wan) 방면 열차로 환승합니다.\n4정거장 이동 후 몽콕(Mong Kok)역에서 내립니다(약 9분 소요).\n몽콕역 E2출구로 나와 넬슨 스트리트(Nelson Street)를 따라 두 블록(약 250m) 직진하면 바로 시장 입구가 나옵니다.",
+          "routes": [
+            "교통: MTR 췐완선 몽콕역 E2출구 도보 3분.\n\n익청빌딩에서 나와 큰길(King's Road)을 따라 도보로 약 5~6분 이동하면 쿼리베이(Quarry Bay)역 A출구 또는 타이쿠(Tai Koo)역 B출구로 들어갈 수 있습니다.\n목적지인 레이디스마켓은 몽콕(Mong Kok)역 E2출구에서 도보 3~4분 거리의 퉁초이 스트리트(Tung Choi Street)에 자리 잡고 있습니다.\n쿼리베이역(A출구) 또는 타이쿠역(B출구)에서 아일랜드선(Island Line, 파란색) 케네디타운(Kennedy Town) 방면 열차에 탑승합니다.\n\n애드미럴티(Admiralty)역에서 하차합니다(쿼리베이역 출발 시 6정거장, 타이쿠역 출발 시 7정거장 / 약 12~14분 소요).\n애드미럴티역에서 췐완선(Tsuen Wan Line, 빨간색) 췐완(Tsuen Wan) 방면 열차로 환승합니다.\n4정거장 이동 후 몽콕(Mong Kok)역에서 내립니다(약 9분 소요).\n몽콕역 E2출구로 나와 넬슨 스트리트(Nelson Street)를 따라 두 블록(약 250m) 직진하면 바로 시장 입구가 나옵니다."
+          ],
+          "tip": "💡 익청빌딩 앞 큰길(King's Road) 정류장에서 102번 또는 112번 광역 터널 버스를 탑승합니다.\n해저터널을 건너 몽콕 중심가인 네이선 로드(Nathan Road) 정류장(Bank Centre 또는 Shan Tung Street 인근)에서 하차한 뒤 동쪽 골목으로 2~3분 걸어 들어가면 됩니다.",
+          "tips": [
+            "💡 익청빌딩 앞 큰길(King's Road) 정류장에서 102번 또는 112번 광역 터널 버스를 탑승합니다.\n해저터널을 건너 몽콕 중심가인 네이선 로드(Nathan Road) 정류장(Bank Centre 또는 Shan Tung Street 인근)에서 하차한 뒤 동쪽 골목으로 2~3분 걸어 들어가면 됩니다.",
+            "💡 상인이 처음 부르는 가격의 50%부터 단호하게 흥정하세요."
+          ]
+        },
+        {
+          "time": "18:00 ~ 19:30",
+          "cost": "간식 100 HKD",
+          "title": "🏮 템플스트리트 야시장 (조단)",
+          "mapQuery": "Temple Street Night Market Hong Kong",
+          "desc": "교통: 몽콕역 ➔ 조단역 A출구 도보 3분. 야시장 노점 구경 및 길거리 꼬치·간식.\n레이디스마켓에서 도보 4분 거리의 Mong Kok역(E2출구)으로 들어갑니다.\n췐완선(Tsuen Wan Line, 빨간색) 센트럴(Central) 방면 열차를 타고 2정거장 이동합니다(탑승 약 4분).\n조던 역에서 하차 후 A출구로 나와 5분 정도 걸어가면 바로 템플스트리트 야시장 입구가 나옵니다.",
+          "routes": [
+            "교통: 몽콕역 ➔ 조단역 A출구 도보 3분. 야시장 노점 구경 및 길거리 꼬치·간식.\n레이디스마켓에서 도보 4분 거리의 Mong Kok역(E2출구)으로 들어갑니다.\n췐완선(Tsuen Wan Line, 빨간색) 센트럴(Central) 방면 열차를 타고 2정거장 이동합니다(탑승 약 4분).\n조던 역에서 하차 후 A출구로 나와 5분 정도 걸어가면 바로 템플스트리트 야시장 입구가 나옵니다."
+          ],
+          "tip": "💡 레이디스마켓 남쪽 출구로 나와 큰길(네이선 로드, Nathan Road)을 따라 남쪽(침사추이 방면)으로 쭉 직진하시면 됩니다(약 1.5km). 약 15~20분 소요",
+          "tips": [
+            "💡 레이디스마켓 남쪽 출구로 나와 큰길(네이선 로드, Nathan Road)을 따라 남쪽(침사추이 방면)으로 쭉 직진하시면 됩니다(약 1.5km). 약 15~20분 소요"
+          ]
+        },
+        {
+          "time": "19:30 ~ 21:30",
+          "cost": "저녁 200 HKD",
+          "title": "🎄 침사추이 야경 (하버시티 ➔ 1881 헤리티지 ➔ 스타의 거리)",
+          "mapQuery": "Avenue of Stars Hong Kong",
+          "desc": "교통: 침사추이역 이동 후 도보 산책. 크리스마스 조명 감상 및 저녁 식사 후 바로 옆 숙소 복귀.\n템플스트리트 야시장에서 도보 5~6분 거리의 조던 역(A출구)으로 들어갑니다.\n췐완선(Tsuen Wan Line, 빨간색) 센트럴(Central) 방면 열차를 타고 1정거장만 이동합니다(탑승 약 1~2분).\n침사추이역에서 하차 후 원하시는 출구(숙소나 스타의 거리 방면은 C2·D2·E·L6 출구 등)로 나가시면 됩니다.",
+          "routes": [
+            "교통: 침사추이역 이동 후 도보 산책. 크리스마스 조명 감상 및 저녁 식사 후 바로 옆 숙소 복귀.\n템플스트리트 야시장에서 도보 5~6분 거리의 조던 역(A출구)으로 들어갑니다.\n췐완선(Tsuen Wan Line, 빨간색) 센트럴(Central) 방면 열차를 타고 1정거장만 이동합니다(탑승 약 1~2분).\n침사추이역에서 하차 후 원하시는 출구(숙소나 스타의 거리 방면은 C2·D2·E·L6 출구 등)로 나가시면 됩니다."
+          ],
+          "tip": "💡야시장 남쪽 끝(조던 로드)에서 큰길인 네이선 로드(Nathan Road)로 나온 뒤, 남쪽(바다·침사추이 방면)으로 쭉 직진하시면 됩니다(약 1km). 약 12~15분 소요",
+          "tips": [
+            "💡야시장 남쪽 끝(조던 로드)에서 큰길인 네이선 로드(Nathan Road)로 나온 뒤, 남쪽(바다·침사추이 방면)으로 쭉 직진하시면 됩니다(약 1km). 약 12~15분 소요",
+            "💡 추천 팁: 구룡공원(Kowloon Park) 옆길과 상점가를 지나가는 일직선 코스라 밤에도 밝고 길이 단순해 산책 삼아 걸어가기에도 좋습니다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day2",
+      "badge": "2일차",
+      "badgeClass": "",
+      "headerTitle": "12/20(일) 소호 · 버스 피크 · 마카오 페리",
+      "hotel": "파리지앵 마카오 (코타이)",
+      "hotelMap": "The Parisian Macao",
+      "items": [
+        {
+          "time": "08:30 ~ 10:15",
+          "cost": "보관 약 120 HKD",
+          "title": "(오픈런 후) 체크아웃 ➔ Shun Tak Centre 짐 보관",
+          "mapQuery": "Shun Tak Centre Hong Kong",
+          "desc": "💡숙소 바로 앞 침사추이역(C2 또는 D2 출구)으로 내려갑니다.\n췐완선(Tsuen Wan Line, 빨간색) 센트럴(Central) 방면 열차를 타고 1정거장 이동해 애드미럴티(Admiralty)역에서 내립니다(약 4분).\n내린 승강장 바로 맞은편에서 아일랜드선(Island Line, 파란색) 케네디타운(Kennedy Town) 방면 열차로 갈아탑니다. (계단 없는 평면 환승)\n2정거장 이동 후 셩완(Sheung Wan)역에서 하차합니다(약 4분).\n셩완역 D출구 안내 표지판을 따라 올라가면 바로 Shun Tak Centre(마카오 페리 터미널 건물) 내부로 연결됩니다.",
+          "routes": [
+            "💡숙소 바로 앞 침사추이역(C2 또는 D2 출구)으로 내려갑니다.\n췐완선(Tsuen Wan Line, 빨간색) 센트럴(Central) 방면 열차를 타고 1정거장 이동해 애드미럴티(Admiralty)역에서 내립니다(약 4분).\n내린 승강장 바로 맞은편에서 아일랜드선(Island Line, 파란색) 케네디타운(Kennedy Town) 방면 열차로 갈아탑니다. (계단 없는 평면 환승)\n2정거장 이동 후 셩완(Sheung Wan)역에서 하차합니다(약 4분).\n셩완역 D출구 안내 표지판을 따라 올라가면 바로 Shun Tak Centre(마카오 페리 터미널 건물) 내부로 연결됩니다."
+          ],
+          "tip": "교통: MTR 셩완역 D출구 연결. 전날 못 샀다면 제니베이커리/Bakehouse 오픈런 후 페리 터미널 건물에 짐 보관.",
+          "tips": [
+            "교통: MTR 셩완역 D출구 연결. 전날 못 샀다면 제니베이커리/Bakehouse 오픈런 후 페리 터미널 건물에 짐 보관."
+          ]
+        },
+        {
+          "time": "10:15 ~ 12:00",
+          "cost": "약 150 HKD",
+          "title": "침차이키 ➔ 미드레벨 에스컬레이터 ➔ 타이청 베이커리",
+          "mapQuery": "Tsim Chai Kee Noodle",
+          "desc": "교통: 셩완에서 소호 구역 도보 10분.  아침 식사 후 쿠키 에그타르트 맛보기. Shun Tak Centre에 짐을 맡긴 뒤 소호(미드레벨) 구역까지는 거리가 약 700~800m 정도로 아주 가까워 도보(약 10~12분)로 이동하는 것이 가장 편리합니다.",
+          "routes": [
+            "교통: 셩완에서 소호 구역 도보 10분.  아침 식사 후 쿠키 에그타르트 맛보기. Shun Tak Centre에 짐을 맡긴 뒤 소호(미드레벨) 구역까지는 거리가 약 700~800m 정도로 아주 가까워 도보(약 10~12분)로 이동하는 것이 가장 편리합니다."
+          ],
+          "tip": "💡 침차이키 11시 오픈",
+          "tips": [
+            "💡 침차이키 11시 오픈"
+          ]
+        },
+        {
+          "time": "13:30 ~ 15:30",
+          "cost": "카페 약 100 HKD",
+          "title": "센트럴 카페 휴식 (선택: 완차이 Sour Dough · 호프웰 센터)",
+          "mapQuery": "Hopewell Centre Hong Kong",
+          "desc": "2층 트램(전차) 이용 (가장 추천 · 약 20분 소요) \n요금: 성인 1인 3.3 HKD (옥토퍼스 카드 또는 트래블카드 컨택리스 결제, 내릴 때 앞문에서 태그) \n이동 순서: 침차이키에서 나와 아래쪽 큰길(Des Voeux Road Central) 방향으로 약 4분 걸어 주빌리 스트리트(Jubilee Street) 트램 정류장으로 이동\n해피밸리(Happy Valley)행 또는 동쪽(Shau Kei Wan / North Point) 방면 트램을 탑승합니다. (주의: 해피밸리행 트램을 타면 호프웰 센터 바로 앞 골목까지 가장 가깝게 갑니다.) \n8정거장 이동 후 루어드 로드(Luard Road) 또는 존스턴 로드(Johnston Road) / 톰슨 로드(Thomson Road) 인근 정류장에서 하차합니다(탑승 약 12분). \n하차 후 남쪽 골목(Spring Garden Lane 또는 Lee Tung Avenue)을 따라 퀸즈 로드 이스트(Queen's Road East) 방향으로 도보 3~4분 걸어가면 원형 고층 건물인 호프웰 센터 입구가 나옵니다.",
+          "routes": [
+            "2층 트램(전차) 이용 (가장 추천 · 약 20분 소요) \n요금: 성인 1인 3.3 HKD (옥토퍼스 카드 또는 트래블카드 컨택리스 결제, 내릴 때 앞문에서 태그) \n이동 순서: 침차이키에서 나와 아래쪽 큰길(Des Voeux Road Central) 방향으로 약 4분 걸어 주빌리 스트리트(Jubilee Street) 트램 정류장으로 이동\n해피밸리(Happy Valley)행 또는 동쪽(Shau Kei Wan / North Point) 방면 트램을 탑승합니다. (주의: 해피밸리행 트램을 타면 호프웰 센터 바로 앞 골목까지 가장 가깝게 갑니다.) \n8정거장 이동 후 루어드 로드(Luard Road) 또는 존스턴 로드(Johnston Road) / 톰슨 로드(Thomson Road) 인근 정류장에서 하차합니다(탑승 약 12분). \n하차 후 남쪽 골목(Spring Garden Lane 또는 Lee Tung Avenue)을 따라 퀸즈 로드 이스트(Queen's Road East) 방향으로 도보 3~4분 걸어가면 원형 고층 건물인 호프웰 센터 입구가 나옵니다."
+          ],
+          "tip": "💡 무료 전망 엘리베이터: 호프웰 센터 내부 17층으로 먼저 올라간 뒤, 62층으로 가는 유리 전망 엘리베이터로 갈아타면 무료로 홍콩섬 시내와 해피밸리 전경을 내려다볼 수 있습니다.",
+          "tips": [
+            "💡 무료 전망 엘리베이터: 호프웰 센터 내부 17층으로 먼저 올라간 뒤, 62층으로 가는 유리 전망 엘리베이터로 갈아타면 무료로 홍콩섬 시내와 해피밸리 전경을 내려다볼 수 있습니다."
+          ]
+        },
+        {
+          "time": "19:30 ~ 22:30",
+          "cost": "저녁+페리 약 580 HKD",
+          "title": "저녁: Kam's Roast Goose",
+          "mapQuery": "Kam's Roast Goose Wan Chai",
+          "desc": "도보 8분 거리",
+          "routes": [
+            "도보 8분 거리",
+            "길 찾기 포인트: 호프웰 센터 정문 바로 맞은편의 리퉁 애비뉴(Lee Tung St)를 관통해 올라가는 것이 신호 대기도 적고 상점 구경도 하면서 갈 수 있는 가장 빠른 지름길입니다."
+          ],
+          "tip": "",
+          "tips": []
+        },
+        {
+          "time": "15:30 ~ 18:00",
+          "cost": "왕복 약 52 HKD",
+          "title": "🚌 15번 버스 ➔ 빅토리아 피크 & 루가드 로드 전망대",
+          "mapQuery": "Victoria Peak",
+          "desc": "버스 정류장까지 도보 이동 (약 8분): 매장에서 나와 서쪽(완차이역 방면)으로 한 블록 걸어간 뒤 완차이 로드(Wan Chai Road) 또는 존스턴 로드(Johnston Road)를 건너 남쪽 큰길인 퀸즈 로드 이스트(Queen's Road East) 방향으로 내려갑니다.\n15번 버스 탑승: 세인트 조셉 초등학교(St. Joseph's Primary School; Queen's Road East) 정류장에서 The Peak(산정) 방면 15번 버스에 탑승합니다. (아까 호프웰 센터에서 보셨던 그 15번 버스 노선과 동일합니다.)\n정상 하차 (탑승 약 22분 · 16정거장): 종점인 The Peak(피크 갤러리아 지하 버스 터미널)에서 하차하면 바로 스카이 테라스와 루가드 로드 전망대 입구로 연결됩니다.",
+          "routes": [
+            "버스 정류장까지 도보 이동 (약 8분): 매장에서 나와 서쪽(완차이역 방면)으로 한 블록 걸어간 뒤 완차이 로드(Wan Chai Road) 또는 존스턴 로드(Johnston Road)를 건너 남쪽 큰길인 퀸즈 로드 이스트(Queen's Road East) 방향으로 내려갑니다.\n15번 버스 탑승: 세인트 조셉 초등학교(St. Joseph's Primary School; Queen's Road East) 정류장에서 The Peak(산정) 방면 15번 버스에 탑승합니다. (아까 호프웰 센터에서 보셨던 그 15번 버스 노선과 동일합니다.)\n정상 하차 (탑승 약 22분 · 16정거장): 종점인 The Peak(피크 갤러리아 지하 버스 터미널)에서 하차하면 바로 스카이 테라스와 루가드 로드 전망대 입구로 연결됩니다."
+          ],
+          "tip": "💡 정류장 위치: 매장이 있는 헤네시 로드(Hennessy Rd)에는 15번 버스가 서지 않으므로, 반드시 남쪽 블록인 퀸즈 로드 이스트(Queen's Road East) 쪽 정류장으로 7~8분 걸어 내려가셔야 합니다",
+          "tips": [
+            "💡 정류장 위치: 매장이 있는 헤네시 로드(Hennessy Rd)에는 15번 버스가 서지 않으므로, 반드시 남쪽 블록인 퀸즈 로드 이스트(Queen's Road East) 쪽 정류장으로 7~8분 걸어 내려가셔야 합니다",
+            "💡  추천 좌석: 완차이에서 탑승하면 이미 버스가 출발해 온 상태이지만, 2층 오른쪽 창가 또는 앞쪽 빈자리에 앉으시면 올라가는 길에 홍콩 시내와 바다 전망을 보실 수 있습니다. \n하산할 때: 야경 감상 후 내려오실 때도 내렸던 피크 갤러리아 지하 터미널에서 15번 버스를 타고 센트럴(Exchange Square 종점)이나 완차이 방면으로 내려오시면 됩니다."
+          ]
+        },
+        {
+          "time": "18:30 ~ 19:30",
+          "cost": "무료",
+          "title": "🎄 크리스마스 조명 (황후상 광장 ➔ HSBC 본점 ➔ 퍼시픽 플레이스)",
+          "mapQuery": "Statue Square Hong Kong",
+          "desc": "방법 A: 1번 미니버스 (초록색 미니버스 · 가장 빠름 / 약 16분) 탑승\n탑승 : 피크 갤러리아 지하 터미널에서 1번 미니버스(Central / Hong Kong Station 방면) 탑승\n하차: 페더 스트리트(Pedder Street, 센트럴역 D1출구 인근) 정류장에서 하차하면 바로 첫 번째 스팟인 랜드마크 정문 앞입니다.",
+          "routes": [
+            "방법 A: 1번 미니버스 (초록색 미니버스 · 가장 빠름 / 약 16분) 탑승\n탑승 : 피크 갤러리아 지하 터미널에서 1번 미니버스(Central / Hong Kong Station 방면) 탑승\n하차: 페더 스트리트(Pedder Street, 센트럴역 D1출구 인근) 정류장에서 하차하면 바로 첫 번째 스팟인 랜드마크 정문 앞입니다.",
+            "💡방법 B: 15번 2층 버스 (  약 30~35분) \n탑승: 피크 갤러리아 지하 터미널에서 15번 2층 버스 탑승 \n하차: 종점인 익스체인지 스퀘어(Exchange Square) 터미널에서 내린 뒤, 육교(공중보도)를 따라 센트럴역·랜드마크 방면으로 도보 5분 이동합니다."
+          ],
+          "tip": "💡빅토리아 피크에서 내려와 랜드마크 ➔ 황후상 광장 ➔ HSBC 본점 ➔ 퍼시픽 플레이스 순으로 걸어가면 동선 낭비 없이 크리스마스 장식과 야경을 한 번에 즐기실 수 있습니다.",
+          "tips": [
+            "💡빅토리아 피크에서 내려와 랜드마크 ➔ 황후상 광장 ➔ HSBC 본점 ➔ 퍼시픽 플레이스 순으로 걸어가면 동선 낭비 없이 크리스마스 장식과 야경을 한 번에 즐기실 수 있습니다."
+          ]
+        },
+        {
+          "time": "21:30 ~ 22:30",
+          "cost": "비용 입력",
+          "title": "셩완 짐 수령 ➔ 마카오 페리",
+          "mapQuery": "港澳客輪碼頭",
+          "desc": "요금: 1인 약 5 HKD (옥토퍼스 카드 또는 트래블카드 컨택리스 결제)\n이동 순서:\n애드미럴티역 진입: 퍼시픽 플레이스 지하 층에서 애드미럴티(Admiralty)역(F출구 연결 통로) 안내 표지판을 따라 바로 역 내부로 들어갑니다(도보 약 5~6분).\n아일랜드선 탑승: 아일랜드선(Island Line, 파란색) 케네디타운(Kennedy Town) 방면 열차를 타고 2정거장(약 4분) 이동합니다. (센트럴 ➔ 셩완)\n셩완역 하차 및 터미널 연결: 셩완(Sheung Wan)역에서 내린 뒤 D출구 표지판을 따라 올라가면 밖으로 나갈 필요 없이 바로 Shun Tak Centre(마카오 페리 터미널 건물) 내부로 연결됩니다.",
+          "routes": [
+            "요금: 1인 약 5 HKD (옥토퍼스 카드 또는 트래블카드 컨택리스 결제)\n이동 순서:\n애드미럴티역 진입: 퍼시픽 플레이스 지하 층에서 애드미럴티(Admiralty)역(F출구 연결 통로) 안내 표지판을 따라 바로 역 내부로 들어갑니다(도보 약 5~6분).\n아일랜드선 탑승: 아일랜드선(Island Line, 파란색) 케네디타운(Kennedy Town) 방면 열차를 타고 2정거장(약 4분) 이동합니다. (센트럴 ➔ 셩완)\n셩완역 하차 및 터미널 연결: 셩완(Sheung Wan)역에서 내린 뒤 D출구 표지판을 따라 올라가면 밖으로 나갈 필요 없이 바로 Shun Tak Centre(마카오 페리 터미널 건물) 내부로 연결됩니다."
+          ],
+          "tip": "💡 홍콩 출국 수속 및 페리 탑승 (출항 30~40분 전 도착 권장) 터미널 층 이동: 순탁 센터 3층(출국장 및 매표소/발권 카운터)으로 올라갑니다. \n티켓 교환 및 수속: 모바일 바우처로 예매하셨다면 해당 선사(코타이워터젯 또는 터보젯) 카운터에서 실물 탑승권으로 교환한 뒤, 출국 심사(Departure)를 통과해 탑승 게이트로 이동합니다.\n좌석 배정 및 수하물: 탑승 직전 게이트 앞에서 직원이 좌석 번호 스티커를 붙여주며, 대형 캐리어는 유료 수하물 위탁을 하거나 객실 내 대형 수하물 보관 칸(선착순)에 실으시면 됩니다.",
+          "tips": [
+            "💡 홍콩 출국 수속 및 페리 탑승 (출항 30~40분 전 도착 권장) 터미널 층 이동: 순탁 센터 3층(출국장 및 매표소/발권 카운터)으로 올라갑니다. \n티켓 교환 및 수속: 모바일 바우처로 예매하셨다면 해당 선사(코타이워터젯 또는 터보젯) 카운터에서 실물 탑승권으로 교환한 뒤, 출국 심사(Departure)를 통과해 탑승 게이트로 이동합니다.\n좌석 배정 및 수하물: 탑승 직전 게이트 앞에서 직원이 좌석 번호 스티커를 붙여주며, 대형 캐리어는 유료 수하물 위탁을 하거나 객실 내 대형 수하물 보관 칸(선착순)에 실으시면 됩니다.",
+            "💡 운항 시간: 홍콩(셩완)에서 마카오까지는 약 55~60분 소요됩니다."
+          ]
+        },
+        {
+          "time": "22:30 ~ 23:00",
+          "cost": "비용 입력",
+          "title": "파리지앵 마카",
+          "mapQuery": "The Parisian",
+          "desc": "1. 무료 호텔 셔틀버스 (가장 추천 · 약 10~15분 소요)\n요금: 무료 (숙박객 여부와 관계없이 누구나 탑승 가능)\n이동 순서:\n페리에서 내려 입국 심사(여권 심사)를 마치고 입국장으로 나옵니다. (심사 후 여권에 끼워주는 작은 입국 확인 종이는 체크인 및 출국 시 필요하니 꼭 보관하세요.)\n입국장 출구로 나가면 왼쪽·오른쪽에 대형 호텔 셔틀버스 승강장이 줄지어 있습니다.\n‘The Parisian Macao(파리지앵 마카오)’ 표지판이 있는 승강장에서 초록색·보라색 계열의 샌즈(Sands) 계열 셔틀버스를 탑승합니다.\n약 10~15분이면 호텔 로비 입구 바로 앞에 내려줍니다.\n\n참고: 만약 파리지앵 직행 셔틀 대기 줄이 길거나 막 떠났다면, 바로 옆 건물로 실내 연결되어 있는 베네시안 마카오(The Venetian) 또는 런더너 마카오(The Londoner) 셔틀버스를 타셔도 도보 5분 내로 바로 이동할 수 있습니다.",
+          "routes": [
+            "1. 무료 호텔 셔틀버스 (가장 추천 · 약 10~15분 소요)\n요금: 무료 (숙박객 여부와 관계없이 누구나 탑승 가능)\n이동 순서:\n페리에서 내려 입국 심사(여권 심사)를 마치고 입국장으로 나옵니다. (심사 후 여권에 끼워주는 작은 입국 확인 종이는 체크인 및 출국 시 필요하니 꼭 보관하세요.)\n입국장 출구로 나가면 왼쪽·오른쪽에 대형 호텔 셔틀버스 승강장이 줄지어 있습니다.\n‘The Parisian Macao(파리지앵 마카오)’ 표지판이 있는 승강장에서 초록색·보라색 계열의 샌즈(Sands) 계열 셔틀버스를 탑승합니다.\n약 10~15분이면 호텔 로비 입구 바로 앞에 내려줍니다.\n\n참고: 만약 파리지앵 직행 셔틀 대기 줄이 길거나 막 떠났다면, 바로 옆 건물로 실내 연결되어 있는 베네시안 마카오(The Venetian) 또는 런더너 마카오(The Londoner) 셔틀버스를 타셔도 도보 5분 내로 바로 이동할 수 있습니다.",
+            "2. 마카오 경전철(LRT) 이용 (셔틀 종료 후 또는 대중교통 이용 시 · 약 30~35분 소요)\n밤 10시~11시 이후 도착해 무료 셔틀버스 운행이 종료되었다면 경전철을 이용하시면 됩니다. 상세 경로는 구글 지도 경로 보기에서도 확인하실 수 있습니다.\n요금: 약 6~8 MOP (현금 HKD/MOP 사용 가능, 거스름돈 반환 안 되므로 잔돈 준비 또는 창구에서 티켓 구매)\n이동 순서:\n터미널에서 육교를 따라 도보 5분 거리의 타이파 페리 터미널역(Terminal Marítimo da Taipa)으로 이동합니다.\n타이파선(Taipa Line, 바라 Barra 방면)을 타고 5정거장(약 8분 간격 운행) 이동해 로터스역(Lotus / 코타이 웨스트역 Cotai West 또는 유니언 병원역 Hospital Union)에서 하차합니다.\n하차 후 에펠탑이 보이는 방향으로 약 10분 정도 걸어가면 파리지앵 마카오에 도착합니다."
+          ],
+          "tip": "",
+          "tips": []
+        }
+      ]
+    },
+    {
+      "id": "day3",
+      "badge": "3일차",
+      "badgeClass": "macau",
+      "headerTitle": "12/21(월) 마카오 반도 · 타이파 · 야경투어",
+      "hotel": "스튜디오 시티 호텔 (코타이)",
+      "hotelMap": "Studio City Macau",
+      "items": [
+        {
+          "time": "08:45 ~ 09:30",
+          "cost": "택시 약 100 MOP",
+          "title": "파리지앵 체크아웃 ➔ 스튜디오 시티 짐 보관",
+          "mapQuery": "Senado Square Macau",
+          "desc": "교통: 에펠탑 아침 사진 후 스튜디오 시티 짐 보관",
+          "routes": [
+            "교통: 에펠탑 아침 사진 후 스튜디오 시티 짐 보관"
+          ],
+          "tip": "",
+          "tips": []
+        },
+        {
+          "time": "09:30 ~ 12:00",
+          "cost": "약 250 MOP",
+          "title": "[반도 상행] 세나도 ➔ 웡치케이 ➔ 성 도미니코 ➔ 어묵거리 ➔ 세인트 폴 ➔ Bamu",
+          "mapQuery": "Ruins of St Paul's Macau",
+          "desc": "1. 시내버스 26A번 직행 이용 (가장 정확함 · 약 45~55분 소요)\n요금: 1인 6 MOP (현금 HKD 또는 MOP 동일하게 1인당 6달러 동전 투입, 잔돈 반환 불가)\n이동 순서:\n스튜디오 시티 정문 앞 큰길(Estrada do Istmo)로 나와 도보 5~6분 거리의 ‘Est. Do Istmo / Studio City(連貫公路/新濠影匯)’ 버스 정류장으로 이동합니다.\n26A번 버스(Bacia Norte Do Patane 방면, 약 10~14분 간격 운행)를 탑승합니다.\n바다를 건너 마카오 반도로 진입한 뒤 14정거장 이동해 ‘Almeida Ribeiro / OCBC(新馬路/華僑永亨)’ 정류장에서 하차합니다.\n내린 곳 바로 앞 횡단보도만 건너면(도보 1분) 곧바로 세나도 광장 입구입니다.",
+          "routes": [
+            "1. 시내버스 26A번 직행 이용 (가장 정확함 · 약 45~55분 소요)\n요금: 1인 6 MOP (현금 HKD 또는 MOP 동일하게 1인당 6달러 동전 투입, 잔돈 반환 불가)\n이동 순서:\n스튜디오 시티 정문 앞 큰길(Estrada do Istmo)로 나와 도보 5~6분 거리의 ‘Est. Do Istmo / Studio City(連貫公路/新濠影匯)’ 버스 정류장으로 이동합니다.\n26A번 버스(Bacia Norte Do Patane 방면, 약 10~14분 간격 운행)를 탑승합니다.\n바다를 건너 마카오 반도로 진입한 뒤 14정거장 이동해 ‘Almeida Ribeiro / OCBC(新馬路/華僑永亨)’ 정류장에서 하차합니다.\n내린 곳 바로 앞 횡단보도만 건너면(도보 1분) 곧바로 세나도 광장 입구입니다.",
+            "2. 무료 호텔 셔틀버스 연계 이용 (비용 무료 · 약 40~45분 소요)\n요금: 무료\n이동 순서:\n스튜디오 시티 셔틀버스 승강장에서 마카오 반도 방면 셔틀(또는 바로 옆 시티 오브 드림즈(COD)에서 출발하는 신트라 호텔(Hotel Sintra)행 무료 셔틀)을 탑승합니다. (오전 10시 이후부터 주로 운행하므로 9시경 이른 아침 이동 시에는 26A번 시내버스를 이용하세요.)\n신트라 호텔 앞 정류장에서 내린 뒤 큰길(Av. de Almeida Ribeiro) 방향으로 도보 5~6분만 직진하면 세나도 광장에 도착합니다.\n일직선 도보 코스. 웡치케이(완탕면·볶음면 아점) 후 성바오로 성당 옆 Bamu Bakery 크림 타르트 시식."
+          ],
+          "tip": "",
+          "tips": []
+        },
+        {
+          "time": "12:00 ~ 13:45",
+          "cost": "약 180 MOP",
+          "title": "[반도 하행]  이순밀크 ➔ Manteigaria ➔ 마가렛 카페 이 나타",
+          "mapQuery": "Margaret's Cafe e Nata Macau",
+          "desc": "언덕에서 세나도 광장 아래쪽으로 내려오며 우유푸딩 및 에그타르트 2종 도보 투어.",
+          "routes": [
+            "언덕에서 세나도 광장 아래쪽으로 내려오며 우유푸딩 및 에그타르트 2종 도보 투어."
+          ],
+          "tip": "",
+          "tips": []
+        },
+        {
+          "time": "13:45 ~ 16:30",
+          "cost": "택시+간식 약 300 MOP",
+          "title": "타이파 빌리지 (Goat Bakers ➔ LemonCello ➔ 로드스토우즈 ➔ 쑤안라펀)",
+          "mapQuery": "Taipa Village Macau",
+          "desc": "시내버스 33번 직행 이용 (가장 빠르고 저렴 · 약 22분 소요)\n요금: 1인 6 MOP (현금 HKD 또는 MOP 동일하게 1인당 6달러 동전 투입, 잔돈 반환 불가)\n배차 간격: 약 6~8분 간격으로 매우 자주 운행\n이동 순서:\n마가렛 카페 이 나타 골목에서 나와 바로 앞 큰길(Av. Infante D. Henrique / 殷皇子大馬路) 정류장으로 이동합니다(도보 1분).\n33번 버스(Estrada Gov. A. Oliveira 방면)에 탑승합니다. (참고: 같은 정류장에서 26A번이나 21A번 버스를 타도 타이파 빌리지 인근 정류장까지 갑니다.)\n대교를 건너 4정거장 이동 후 ‘Chun U Villa(泉悅花園)’ 정류장에서 하차합니다(탑승 약 18~20분).\n하차 후 진행 방향 앞쪽 골목(관야가, Rua do Cunha 방향)으로 도보 2~3분만 걸어 들어가면 바로 타이파 빌리지 메인 거리(Goat Bakers · 로드스토우즈 일대)가 시작됩니다.",
+          "routes": [
+            "시내버스 33번 직행 이용 (가장 빠르고 저렴 · 약 22분 소요)\n요금: 1인 6 MOP (현금 HKD 또는 MOP 동일하게 1인당 6달러 동전 투입, 잔돈 반환 불가)\n배차 간격: 약 6~8분 간격으로 매우 자주 운행\n이동 순서:\n마가렛 카페 이 나타 골목에서 나와 바로 앞 큰길(Av. Infante D. Henrique / 殷皇子大馬路) 정류장으로 이동합니다(도보 1분).\n33번 버스(Estrada Gov. A. Oliveira 방면)에 탑승합니다. (참고: 같은 정류장에서 26A번이나 21A번 버스를 타도 타이파 빌리지 인근 정류장까지 갑니다.)\n대교를 건너 4정거장 이동 후 ‘Chun U Villa(泉悅花園)’ 정류장에서 하차합니다(탑승 약 18~20분).\n하차 후 진행 방향 앞쪽 골목(관야가, Rua do Cunha 방향)으로 도보 2~3분만 걸어 들어가면 바로 타이파 빌리지 메인 거리(Goat Bakers · 로드스토우즈 일대)가 시작됩니다."
+          ],
+          "tip": "쑤완라펀 15시 오픈",
+          "tips": [
+            "쑤완라펀 15시 오픈"
+          ]
+        },
+        {
+          "time": "16:30 ~ 18:15",
+          "cost": "곤돌라 약 280 MOP",
+          "title": "파리지앵 에펠탑 & 베네시안 ➔ 18:15 집결",
+          "mapQuery": "The Venetian Macao",
+          "desc": "1. 시내버스 25번 직행 이용 (가성비 · 약 25~30분 소요)\n요금 및 배차: 1인 6 MOP (현금 HKD 또는 MOP 동일하게 1인당 6달러 동전 투입, 잔돈 반환 불가) / 약 10~13분 간격 운행\n\n이동 순서:\n\n쑤안라펀 매장에서 나와 바로 앞 버스 정류장인 ‘Chun Lai Garden(泉澧花園)’으로 이동합니다(도보 1분).\n\n25번 버스(Vila de Coloane / 콜로안 빌리지 방면)에 탑승합니다.\n\n5정거장 이동 후 ‘Est. Do Istmo / Londoner(連貫公路/倫敦人)’ 정류장에서 하차합니다.\n\n하차 후 육교 또는 횡단보도로 길만 건너면 바로 더 파리지앵 마카오 정문 및 에펠탑 앞입니다.",
+          "routes": [
+            "1. 시내버스 25번 직행 이용 (가성비 · 약 25~30분 소요)\n요금 및 배차: 1인 6 MOP (현금 HKD 또는 MOP 동일하게 1인당 6달러 동전 투입, 잔돈 반환 불가) / 약 10~13분 간격 운행\n\n이동 순서:\n\n쑤안라펀 매장에서 나와 바로 앞 버스 정류장인 ‘Chun Lai Garden(泉澧花園)’으로 이동합니다(도보 1분).\n\n25번 버스(Vila de Coloane / 콜로안 빌리지 방면)에 탑승합니다.\n\n5정거장 이동 후 ‘Est. Do Istmo / Londoner(連貫公路/倫敦人)’ 정류장에서 하차합니다.\n\n하차 후 육교 또는 횡단보도로 길만 건너면 바로 더 파리지앵 마카오 정문 및 에펠탑 앞입니다."
+          ],
+          "tip": "교통: 무빙워크로 코타이 이동(도보 10분).  18:15까지 베네시안 메인 로비 '혼천의 앞' 집결.",
+          "tips": [
+            "교통: 무빙워크로 코타이 이동(도보 10분).  18:15까지 베네시안 메인 로비 '혼천의 앞' 집결.",
+            "에펠탑 포토존: 파리지앵 맞은편 런더너 마카오 앞 잔디광장(Le Jardin)이나 베네시안과 파리지앵을 잇는 야외 육교 위에서 찍으면 에펠탑 전신이 한 프레임에 가장 예쁘게 담깁니다."
+          ]
+        },
+        {
+          "time": "18:30 ~ 22:00",
+          "cost": "택시 약 85 MOP",
+          "title": "🚌 마카오 야경투어 (한룡여행) ➔ 스튜디오 시티 체크인",
+          "mapQuery": "MGM Macau",
+          "desc": "윈팰리스 분수쇼·스카이캡 ➔ LRT ➔ 갤럭시 다이아몬드쇼 ➔ 윈마카오 ➔ 21:30 반도 MGM 해산 후 택시 복귀.",
+          "routes": [
+            "윈팰리스 분수쇼·스카이캡 ➔ LRT ➔ 갤럭시 다이아몬드쇼 ➔ 윈마카오 ➔ 21:30 반도 MGM 해산 후 택시 복귀."
+          ],
+          "tip": "",
+          "tips": []
+        }
+      ]
+    },
+    {
+      "id": "day4",
+      "badge": "4일차",
+      "badgeClass": "macau",
+      "headerTitle": "12/22(화) 주하이 픽업·쇼핑 · 귀국",
+      "hotel": "귀국 (21:30 MFM 출발 ➔ 01:50+1 ICN 도착)",
+      "hotelMap": "Macau International Airport",
+      "items": [
+        {
+          "time": "10:30 ~ 12:15",
+          "cost": "택시 약 100 MOP",
+          "title": "체크아웃·짐 보관 ➔ 주하이 공북구안(Gongbei Port) 이동",
+          "mapQuery": "Gongbei Port Zhuhai",
+          "desc": "교통: 짐은 호텔 컨시어지에 보관 후 택시로 국경 이동(약 25분). 한국 여권 무비자 입국.",
+          "routes": [
+            "교통: 짐은 호텔 컨시어지에 보관 후 택시로 국경 이동(약 25분). 한국 여권 무비자 입국."
+          ],
+          "tip": "💡 여권, 중국 본토 데이터 eSIM, 알리페이(트래블카드 연동)를 꼭 지참하세요.",
+          "tips": [
+            "💡 여권, 중국 본토 데이터 eSIM, 알리페이(트래블카드 연동)를 꼭 지참하세요."
+          ]
+        },
+        {
+          "time": "12:15 ~ 16:30",
+          "cost": "약제비 + 쇼핑",
+          "title": "🇨🇳 주하이 마운자로 픽업 & 쇼핑 (공북 지하쇼핑몰 / 푸화리)",
+          "mapQuery": "Fuhuali Zhuhai",
+          "desc": "예약처에서 마운자로 픽업(알리페이 결제) 후 공북 지하상가(잡화·의류 흥정) 또는 푸화리 쇼핑몰(샤오미·UR·카페) 방문.",
+          "routes": [
+            "예약처에서 마운자로 픽업(알리페이 결제) 후 공북 지하상가(잡화·의류 흥정) 또는 푸화리 쇼핑몰(샤오미·UR·카페) 방문."
+          ],
+          "tip": "",
+          "tips": []
+        },
+        {
+          "time": "16:30 ~ 18:00",
+          "cost": "택시 약 145 MOP",
+          "title": "마카오 재입국 ➔ 스튜디오 시티 짐 수령 ➔ 마카오 공항 이동",
+          "mapQuery": "Macau International Airport",
+          "desc": "교통: 택시로 호텔 복귀(25분) ➔ 17:30 짐 수령 ➔ 택시로 마카오 공항 이동(10~15분).",
+          "routes": [
+            "교통: 택시로 호텔 복귀(25분) ➔ 17:30 짐 수령 ➔ 택시로 마카오 공항 이동(10~15분)."
+          ],
+          "tip": "",
+          "tips": []
+        },
+        {
+          "time": "18:00 ~ 21:30",
+          "cost": "라운지 이용",
+          "title": "✈️ 공항 라운지 식사 ➔ 21:30 인천행 출발 (01:50+1 도착)",
+          "mapQuery": "Macau International Airport",
+          "desc": "출국 수속 후 Plaza Premium Lounge에서 저녁 식사 및 휴식 후 21:00 탑승 게이트 이동.",
+          "routes": [
+            "출국 수속 후 Plaza Premium Lounge에서 저녁 식사 및 휴식 후 21:00 탑승 게이트 이동."
+          ],
+          "tip": "",
+          "tips": []
+        }
+      ]
+    }
+  ],
+  "checklist": [
+    {
+      "text": "홍콩 AEL(공항철도) 티켓 예약 완료",
+      "checked": true
+    },
+    {
+      "text": "마카오 야경투어 (한룡여행 18:30 베네시안 미팅) 예약",
+      "checked": false
+    },
+    {
+      "text": "주하이 현지 병원/약국 마운자로 픽업 예약",
+      "checked": false
+    },
+    {
+      "text": "홍콩 셩완 ➔ 마카오 타이파(Taipa) 야간 페리 예매",
+      "checked": false
+    },
+    {
+      "text": "홍콩·마카오·중국 3개국 통합 로밍형 eSIM 구매",
+      "checked": false
+    },
+    {
+      "text": "알리페이/위챗페이에 한국 트래블카드 연동 테스트",
+      "checked": false
+    }
+  ]
+}</script>
+
+  <script>
+    const STORAGE_KEY = "hk_macau_trip_data_v2";
+    let appData = loadData();
+    let isEditing = false;
+    let allDetailsOpen = false;
+
+    function normalizeData(data) {
+      if (data && Array.isArray(data.days)) {
+        data.days.forEach(day => {
+          if (Array.isArray(day.items)) {
+            day.items.forEach(item => {
+              if (!Array.isArray(item.routes)) {
+                item.routes = (item.desc && item.desc.trim() !== "") ? [item.desc] : [];
+              }
+              if (!Array.isArray(item.tips)) {
+                item.tips = (item.tip && item.tip.trim() !== "") ? [item.tip] : [];
+              }
+            });
+          }
+        });
+      }
+      return data;
+    }
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return normalizeData(JSON.parse(saved));
+      } catch (e) {}
+      return normalizeData(JSON.parse(document.getElementById("initial-data").textContent));
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatReadableLines(text) {
+      const lines = String(text || "").replace(/\r\n/g, "\n").split("\n");
+      return lines.map(rawLine => {
+        const trimmed = rawLine.trim();
+        if (!trimmed) return `<div class="text-spacer"></div>`;
+        let safe = escapeHTML(rawLine);
+
+        safe = safe.replace(/^(\s*\d+\.\s+)/, '<span class="step-num">$1</span>');
+        safe = safe.replace(
+          /^((?:<span class="step-num">.*?<\/span>)?\s*(?:💡\s*)?(?:교통|위치|요금|배차 간격|요금 및 배차|이동 순서|방법\s*[A-Z]|탑승|하차|정상 하차|버스 정류장까지 도보 이동[^:]*|정류장 위치|추천 좌석|하산할 때|참고|입구 찾기|추천 팁|길 찾기 포인트|에펠탑 포토존|운항 시간|티켓 교환 및 수속|좌석 배정 및 수하물|애드미럴티역 진입|아일랜드선 탑승|셩완역 하차 및 터미널 연결)\s*:)/,
+          '<strong>$1</strong>'
+        );
+
+        return `<div class="text-line">${safe}</div>`;
+      }).join("");
+    }
+
+    function isLongText(text, maxLines, maxChars) {
+      const str = String(text || "").trim();
+      const lines = str.split("\n").filter(l => l.trim() !== "");
+      return lines.length > maxLines || str.length > maxChars;
+    }
+
+    function toggleAllDetails() {
+      allDetailsOpen = !allDetailsOpen;
+      document.querySelectorAll("details.route-toggle, details.tip-toggle").forEach(det => {
+        det.open = allDetailsOpen;
+      });
+      const btn = document.getElementById("detailToggleAllBtn");
+      if (btn) {
+        btn.textContent = allDetailsOpen ? "📁 경로·메모 접기" : "📂 경로·메모 펼치기";
+      }
+    }
+
+    function renderApp() {
+      const mainTitleEl = document.getElementById("mainTitle");
+      const subTitleEl = document.getElementById("subTitle");
+      const exchangeTipEl = document.getElementById("exchangeTip");
+
+      mainTitleEl.textContent = appData.mainTitle;
+      subTitleEl.textContent = appData.subTitle;
+      exchangeTipEl.textContent = appData.exchangeTip;
+
+      [mainTitleEl, subTitleEl, exchangeTipEl].forEach(el => {
+        el.contentEditable = isEditing ? "true" : "false";
+      });
+
+      mainTitleEl.oninput = mainTitleEl.onblur = () => { appData.mainTitle = mainTitleEl.innerText; saveData(); };
+      subTitleEl.oninput = subTitleEl.onblur = () => { appData.subTitle = subTitleEl.innerText; saveData(); };
+      exchangeTipEl.oninput = exchangeTipEl.onblur = () => { appData.exchangeTip = exchangeTipEl.innerText; saveData(); };
+
+      const container = document.getElementById("itineraryContainer");
+      const openStates = {};
+      document.querySelectorAll("details.day-card").forEach(d => {
+        openStates[d.id] = d.open;
+      });
+
+      container.innerHTML = appData.days.map((day, dIdx) => {
+        const isOpen = openStates[day.id] !== undefined ? openStates[day.id] : (dIdx === 0);
+        const itemsHTML = day.items.map((item, iIdx) => {
+          const mapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(item.mapQuery || item.title);
+          const routesList = Array.isArray(item.routes) ? item.routes : [];
+          const tipsList = Array.isArray(item.tips) ? item.tips : [];
+
+          let routesHTML = "";
+          let tipsHTML = "";
+
+          if (isEditing) {
+            routesHTML = routesList.map((r, rIdx) => `
+              <div class="edit-block-card is-route">
+                <div class="edit-block-top">
+                  <span class="route-kind-tag">🚶 가는길 상세보기${routesList.length > 1 ? ` ${rIdx + 1}` : ""}</span>
+                  <div class="edit-block-actions">
+                    <button type="button" class="switch-btn" onclick="convertRouteToTip(${dIdx}, ${iIdx}, ${rIdx})">↔ 메모로</button>
+                    <button type="button" class="tip-del-btn" onclick="deleteRoute(${dIdx}, ${iIdx}, ${rIdx})" title="이 가는길 삭제">✕</button>
+                  </div>
+                </div>
+                <div class="edit-block-text" contenteditable="true" oninput="updateRoute(${dIdx}, ${iIdx}, ${rIdx}, this.innerText)" onblur="updateRoute(${dIdx}, ${iIdx}, ${rIdx}, this.innerText)">${escapeHTML(r)}</div>
+              </div>
+            `).join("");
+
+            tipsHTML = tipsList.map((t, tIdx) => `
+              <div class="edit-block-card is-memo">
+                <div class="edit-block-top">
+                  <span class="memo-kind-tag">📝 메모</span>
+                  <div class="edit-block-actions">
+                    <button type="button" class="switch-btn" onclick="convertTipToRoute(${dIdx}, ${iIdx}, ${tIdx})">↔ 가는길로</button>
+                    <button type="button" class="tip-del-btn" onclick="deleteTip(${dIdx}, ${iIdx}, ${tIdx})" title="이 메모 삭제">✕</button>
+                  </div>
+                </div>
+                <div class="edit-block-text" contenteditable="true" oninput="updateTip(${dIdx}, ${iIdx}, ${tIdx}, this.innerText)" onblur="updateTip(${dIdx}, ${iIdx}, ${tIdx}, this.innerText)">${escapeHTML(t)}</div>
+              </div>
+            `).join("");
+          } else {
+            const validRoutes = routesList.filter(r => r && r.trim() !== "");
+            if (validRoutes.length > 0) {
+              routesHTML = `<div class="blocks-group">` + validRoutes.map((r, rIdx) => {
+                const trimmed = r.trim();
+                const firstLine = trimmed.split("\n")[0].trim();
+                const label = validRoutes.length > 1 ? `🚶 가는길 상세보기 ${rIdx + 1}` : `🚶 가는길 상세보기`;
+                const longRoute = isLongText(trimmed, 2, 75);
+                if (!longRoute) {
+                  return `
+                    <div class="route-short">
+                      <div class="route-short-header">${label}</div>
+                      ${formatReadableLines(trimmed)}
+                    </div>
+                  `;
+                }
+                return `
+                  <details class="route-toggle" ${allDetailsOpen ? "open" : ""}>
+                    <summary class="block-summary">
+                      <span class="route-kind-tag">${label}</span>
+                      <span class="block-preview">${escapeHTML(firstLine)}</span>
+                      <span class="route-toggle-state"></span>
+                    </summary>
+                    <div class="route-body">${formatReadableLines(trimmed)}</div>
+                  </details>
+                `;
+              }).join("") + `</div>`;
+            }
+
+            const validTips = tipsList.filter(t => t && t.trim() !== "");
+            if (validTips.length > 0) {
+              tipsHTML = `<div class="blocks-group">` + validTips.map(t => {
+                const trimmed = t.trim();
+                const firstLine = trimmed.split("\n")[0].trim();
+                const longTip = isLongText(trimmed, 1, 50);
+                if (!longTip) {
+                  return `
+                    <div class="tip-short">
+                      <div class="memo-short-header">📝 메모</div>
+                      ${formatReadableLines(trimmed)}
+                    </div>
+                  `;
+                }
+                return `
+                  <details class="tip-toggle" ${allDetailsOpen ? "open" : ""}>
+                    <summary class="block-summary">
+                      <span class="memo-kind-tag">📝 메모</span>
+                      <span class="block-preview">${escapeHTML(firstLine)}</span>
+                      <span class="memo-toggle-state"></span>
+                    </summary>
+                    <div class="tip-body">${formatReadableLines(trimmed)}</div>
+                  </details>
+                `;
+              }).join("") + `</div>`;
+            }
+          }
+
+          return `
+            <div class="item">
+              <div class="time-row">
+                <span class="time" contenteditable="${isEditing}" oninput="updateField(${dIdx}, ${iIdx}, 'time', this.innerText)" onblur="updateField(${dIdx}, ${iIdx}, 'time', this.innerText)">${escapeHTML(item.time)}</span>
+                <span class="cost" contenteditable="${isEditing}" oninput="updateField(${dIdx}, ${iIdx}, 'cost', this.innerText)" onblur="updateField(${dIdx}, ${iIdx}, 'cost', this.innerText)">${escapeHTML(item.cost)}</span>
+              </div>
+              <div class="title-row">
+                <span class="title" contenteditable="${isEditing}" oninput="updateTitle(${dIdx}, ${iIdx}, this.innerText)" onblur="updateTitle(${dIdx}, ${iIdx}, this.innerText)">${escapeHTML(item.title)}</span>
+                <a class="map-btn" href="${mapHref}" target="_blank" rel="noopener">지도 📍</a>
+              </div>
+              ${routesHTML}
+              ${tipsHTML}
+              <div class="edit-controls">
+                <button type="button" class="mini-btn add-route" onclick="addRoute(${dIdx}, ${iIdx})">+ 가는길 추가</button>
+                <button type="button" class="mini-btn add-memo" onclick="addTip(${dIdx}, ${iIdx})">+ 메모 추가</button>
+                <button type="button" class="mini-btn" onclick="moveItem(${dIdx}, ${iIdx}, -1)" ${iIdx === 0 ? "disabled" : ""}>▲ 위로</button>
+                <button type="button" class="mini-btn" onclick="moveItem(${dIdx}, ${iIdx}, 1)" ${iIdx === day.items.length - 1 ? "disabled" : ""}>▼ 아래로</button>
+                <button type="button" class="mini-btn" onclick="editMapQuery(${dIdx}, ${iIdx})">🗺️ 지도검색어</button>
+                <button type="button" class="mini-btn del" onclick="deleteItem(${dIdx}, ${iIdx})">🗑️ 삭제</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <details id="${day.id}" class="day-card" ${isOpen ? "open" : ""}>
+            <summary class="day-header">
+              <div><span class="day-badge ${day.badgeClass}">${escapeHTML(day.badge)}</span> <span contenteditable="${isEditing}" onclick="if(isEditing) event.preventDefault()" oninput="appData.days[${dIdx}].headerTitle = this.innerText; saveData();" onblur="appData.days[${dIdx}].headerTitle = this.innerText; saveData();">${escapeHTML(day.headerTitle)}</span></div>
+              <span class="arrow">▼</span>
+            </summary>
+            <div class="day-content">
+              <div class="hotel-bar">
+                🏨 <strong>숙소/이동:</strong>
+                <span contenteditable="${isEditing}" oninput="appData.days[${dIdx}].hotel = this.innerText; appData.days[${dIdx}].hotelMap = this.innerText; saveData();" onblur="appData.days[${dIdx}].hotel = this.innerText; appData.days[${dIdx}].hotelMap = this.innerText; saveData();">${escapeHTML(day.hotel)}</span>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(day.hotelMap || day.hotel)}" target="_blank" rel="noopener">지도 📍</a>
+              </div>
+              ${itemsHTML}
+              <button type="button" class="add-item-btn" onclick="addItem(${dIdx})">+ ${escapeHTML(day.badge)} 일정 추가하기</button>
+            </div>
+          </details>
+        `;
+      }).join("");
+
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const box = document.getElementById("checklistContainer");
+      box.innerHTML = appData.checklist.map((c, idx) => `
+        <div class="checklist-item">
+          <label>
+            <input type="checkbox" ${c.checked ? "checked" : ""} onchange="toggleCheck(${idx}, this.checked)">
+            <span contenteditable="${isEditing}" onclick="if(isEditing) event.preventDefault()" oninput="appData.checklist[${idx}].text = this.innerText; saveData();" onblur="appData.checklist[${idx}].text = this.innerText; saveData();">${escapeHTML(c.text)}</span>
+          </label>
+          ${isEditing ? `<button type="button" class="mini-btn del" onclick="deleteCheck(${idx})">삭제</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function toggleEditMode() {
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+      isEditing = !isEditing;
+      document.body.classList.toggle("editing", isEditing);
+      document.getElementById("editToggleBtn").textContent = isEditing ? "✅ 편집 완료" : "✏️ 편집 모드";
+      if (isEditing) toggleAll(true);
+      renderApp();
+    }
+
+    function updateField(dIdx, iIdx, field, val) {
+      appData.days[dIdx].items[iIdx][field] = val.replace(/\r\n/g, "\n");
+      saveData();
+    }
+
+    function updateRoute(dIdx, iIdx, rIdx, val) {
+      const cleaned = val.replace(/\r\n/g, "\n");
+      appData.days[dIdx].items[iIdx].routes[rIdx] = cleaned;
+      appData.days[dIdx].items[iIdx].desc = appData.days[dIdx].items[iIdx].routes[0] || "";
+      saveData();
+    }
+
+    function addRoute(dIdx, iIdx) {
+      if (!Array.isArray(appData.days[dIdx].items[iIdx].routes)) {
+        appData.days[dIdx].items[iIdx].routes = [];
+      }
+      appData.days[dIdx].items[iIdx].routes.push("교통편 및 이동 경로를 입력하세요.");
+      saveData();
+      renderApp();
+    }
+
+    function deleteRoute(dIdx, iIdx, rIdx) {
+      appData.days[dIdx].items[iIdx].routes.splice(rIdx, 1);
+      appData.days[dIdx].items[iIdx].desc = appData.days[dIdx].items[iIdx].routes[0] || "";
+      saveData();
+      renderApp();
+    }
+
+    function convertRouteToTip(dIdx, iIdx, rIdx) {
+      const item = appData.days[dIdx].items[iIdx];
+      const text = item.routes[rIdx];
+      item.routes.splice(rIdx, 1);
+      item.desc = item.routes[0] || "";
+      if (!Array.isArray(item.tips)) item.tips = [];
+      item.tips.push(text);
+      item.tip = item.tips[0] || "";
+      saveData();
+      renderApp();
+    }
+
+    function updateTip(dIdx, iIdx, tIdx, val) {
+      const cleaned = val.replace(/\r\n/g, "\n");
+      appData.days[dIdx].items[iIdx].tips[tIdx] = cleaned;
+      appData.days[dIdx].items[iIdx].tip = appData.days[dIdx].items[iIdx].tips[0] || "";
+      saveData();
+    }
+
+    function addTip(dIdx, iIdx) {
+      if (!Array.isArray(appData.days[dIdx].items[iIdx].tips)) {
+        appData.days[dIdx].items[iIdx].tips = [];
+      }
+      appData.days[dIdx].items[iIdx].tips.push("💡 새 메모 입력");
+      saveData();
+      renderApp();
+    }
+
+    function deleteTip(dIdx, iIdx, tIdx) {
+      appData.days[dIdx].items[iIdx].tips.splice(tIdx, 1);
+      appData.days[dIdx].items[iIdx].tip = appData.days[dIdx].items[iIdx].tips[0] || "";
+      saveData();
+      renderApp();
+    }
+
+    function convertTipToRoute(dIdx, iIdx, tIdx) {
+      const item = appData.days[dIdx].items[iIdx];
+      const text = item.tips[tIdx];
+      item.tips.splice(tIdx, 1);
+      item.tip = item.tips[0] || "";
+      if (!Array.isArray(item.routes)) item.routes = [];
+      item.routes.push(text);
+      item.desc = item.routes[0] || "";
+      saveData();
+      renderApp();
+    }
+
+    function updateTitle(dIdx, iIdx, val) {
+      appData.days[dIdx].items[iIdx].title = val;
+      saveData();
+    }
+
+    function editMapQuery(dIdx, iIdx) {
+      const current = appData.days[dIdx].items[iIdx].mapQuery || appData.days[dIdx].items[iIdx].title;
+      const next = prompt("구글 지도에 연결할 영문 또는 한글 장소명을 입력하세요:", current);
+      if (next !== null && next.trim() !== "") {
+        appData.days[dIdx].items[iIdx].mapQuery = next.trim();
+        saveData();
+        renderApp();
+      }
+    }
+
+    function moveItem(dIdx, iIdx, dir) {
+      const list = appData.days[dIdx].items;
+      const target = iIdx + dir;
+      if (target < 0 || target >= list.length) return;
+      [list[iIdx], list[target]] = [list[target], list[iIdx]];
+      saveData();
+      renderApp();
+    }
+
+    function deleteItem(dIdx, iIdx) {
+      if (!confirm("이 일정을 삭제할까요?")) return;
+      appData.days[dIdx].items.splice(iIdx, 1);
+      saveData();
+      renderApp();
+    }
+
+    function addItem(dIdx) {
+      appData.days[dIdx].items.push({
+        time: "00:00 ~ 00:00",
+        cost: "비용 입력",
+        title: "새 장소 / 일정 이름",
+        mapQuery: "Hong Kong",
+        desc: "교통편 및 상세 일정을 입력하세요.",
+        routes: ["교통편 및 상세 일정을 입력하세요."],
+        tip: "",
+        tips: []
+      });
+      saveData();
+      renderApp();
+    }
+
+    function toggleCheck(idx, checked) {
+      appData.checklist[idx].checked = checked;
+      saveData();
+    }
+
+    function addCheckItem() {
+      appData.checklist.push({ text: "새 체크리스트 항목", checked: false });
+      saveData();
+      renderChecklist();
+    }
+
+    function deleteCheck(idx) {
+      appData.checklist.splice(idx, 1);
+      saveData();
+      renderChecklist();
+    }
+
+    function toggleAll(openState) {
+      document.querySelectorAll("details.day-card").forEach(el => {
+        el.open = openState;
+      });
+    }
+
+    function resetData() {
+      if (!confirm("모든 수정 내역을 지우고 처음 일정으로 되돌릴까요?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      appData = normalizeData(JSON.parse(document.getElementById("initial-data").textContent));
+      renderApp();
+    }
+
+    // 현재 수정한 내용을 품은 새 index.html 파일 다운로드
+    function downloadUpdatedHTML() {
+      if (isEditing) toggleEditMode();
+      const docClone = document.documentElement.cloneNode(true);
+      docClone.querySelector("body").classList.remove("editing");
+      docClone.querySelector("#itineraryContainer").innerHTML = "";
+      docClone.querySelector("#checklistContainer").innerHTML = "";
+      docClone.querySelector("#initial-data").textContent = JSON.stringify(appData, null, 2);
+
+      const htmlString = "<!DOCTYPE html>\n" + docClone.outerHTML;
+      const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    renderApp();
+  </script>
+
+</body></html>
